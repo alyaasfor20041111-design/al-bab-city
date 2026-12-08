@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Hayyakum Allah";
+  src: url("./assets/fonts/HayyakumAllah-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hayyakum Allah";
+  src: url("./assets/fonts/HayyakumAllah-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hayyakum Allah";
+  src: url("./assets/fonts/HayyakumAllah-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hayyakum Allah";
+  src: url("./assets/fonts/HayyakumAllah-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --alt: #edebe0;
+  --card: #ffffff;
+  --ink: #161616;
+  --mut: #3d3a3b;
+  --line: #edebe0;
+  --head: #054239;
+  --eye: #6b1f2a;
+}
+
+.dark {
+  --bg: #161616;
+  --alt: #002623;
+  --card: #054239;
+  --ink: #ffffff;
+  --mut: #edebe0;
+  --line: #3d3a3b;
+  --head: #b9a779;
+  --eye: #b9a779;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-alt: var(--alt);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-head: var(--head);
+  --color-eye: var(--eye);
+}
+
+@theme {
+  --color-forest-300: #428177;
+  --color-forest-500: #054239;
+  --color-forest-900: #002623;
+  --color-wheat-100: #edebe0;
+  --color-wheat-400: #b9a779;
+  --color-wheat-600: #988561;
+  --color-umber-500: #6b1f2a;
+  --color-umber-700: #4a151e;
+  --color-umber-900: #260f14;
+  --color-charcoal-500: #3d3a3b;
+  --color-charcoal-900: #161616;
+
+  --font-sans: "Hayyakum Allah", system-ui, sans-serif;
+
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-lg leading-relaxed text-ink antialiased transition-colors;
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  max-width: 1280px;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+
+
