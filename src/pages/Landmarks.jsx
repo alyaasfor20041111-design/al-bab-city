@@ -14,8 +14,7 @@ import Rosette from '../components/ui/Rosette'
 import Reveal from '../components/ui/Reveal'
 import Sources from '../components/ui/Sources'
 import LandmarkCard from '../components/LandmarkCard'
-
-const countLabel = (n) => (n === 2 ? 'معلمين' : n <= 10 ? `${n} معالم` : `${n} معلم`)
+import { count } from '../utils/count'
 
 const sections = [
   { id: 'all', label: 'كل المعالم' },
@@ -40,7 +39,7 @@ function Landmarks() {
           <FilterTabs value={group} onChange={setGroup} />
         </div>
         <p aria-live="polite" className="mt-6 text-center text-sm text-mut">
-          {countLabel(shown.length)}
+          {count(shown.length, ['معلمين', 'معالم', 'معلم'])}
         </p>
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((item, i) => (
