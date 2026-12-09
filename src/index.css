@@ -222,3 +222,48 @@
     transition: none;
   }
 }
+
+.dark .leaflet-tile {
+  filter: brightness(0.75) invert(1) contrast(0.9) hue-rotate(180deg) saturate(0.35);
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: var(--alt);
+}
+
+.leaflet-bar {
+  border: 1px solid #b9a779 !important;
+  border-radius: 0 !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--bg);
+  color: var(--head);
+  border-color: #b9a779;
+  border-radius: 0 !important;
+}
+
+.leaflet-tooltip {
+  border: 1px solid #b9a779;
+  border-radius: 0;
+  background: #002623;
+  color: #edebe0;
+  font-family: inherit;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: #b9a779;
+}
+
+.leaflet-control-attribution {
+  background: var(--bg) !important;
+  color: var(--mut);
+}
+
+.leaflet-control-attribution a {
+  color: var(--head);
+}

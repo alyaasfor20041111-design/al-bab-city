@@ -19,19 +19,19 @@ export const facts = [
 export const landmarkTypes = ['الكل', 'مساجد', 'أسواق', 'آثار', 'حدائق وطبيعة']
 
 export const landmarks = [
-  { id: 'fatima', slug: 'fatima-al-zahraa', group: 'مساجد', type: 'مسجد', name: 'جامع السيدة فاطمة الزهراء', image: fatimaMosque, text: 'واجهة حجرية مزخرفة بثلاث بوابات مقنطرة ولوحة باسم الجامع بخط ذهبي.' },
-  { id: 'minaret', group: 'مساجد', type: 'مسجد', name: '[اسم الجامع]', image: minaretMosque, text: 'جامع بمئذنة حجرية مربعة على أحد شوارع المدينة.' },
-  { id: 'gold-dome', group: 'مساجد', type: 'مسجد', name: '[اسم الجامع]', image: goldDomeMosque, text: 'جامع بقبة ذهبية ومئذنة عالية بتبيّن من بعيد.' },
-  { id: 'great-mosque', group: 'مساجد', type: 'مسجد', name: 'الجامع الكبير (الأموي)', icon: 'dome', text: 'أقدم جوامع المدينة، بقلب البلدة القديمة.' },
-  { id: 'covered-souq', group: 'أسواق', type: 'سوق', name: 'السوق المسقوف', icon: 'souq', text: 'عمره أكتر من 250 سنة، وفيه أكتر من 200 محل وحِرف قديمة.' },
-  { id: 'hal-souq', group: 'أسواق', type: 'سوق', name: 'سوق الهال', icon: 'souq', text: 'افتتح بثمانينيات القرن الماضي، وفيه حوالي 285 محل للخضار والفواكه.' },
-  { id: 'marto-souq', group: 'أسواق', type: 'سوق', name: 'سوق ساحة مرطو', icon: 'souq', text: 'سوق بالمنطقة الشمالية من المدينة.' },
-  { id: 'batnan', group: 'آثار', type: 'أثر', name: 'تل بطنان', icon: 'tell', text: 'تل أثري بشمال المدينة، فيه لقى من العهدين الحثي والآرامي.' },
-  { id: 'paved-road', group: 'آثار', type: 'أثر', name: 'الطريق المرصوف', icon: 'road', text: 'بقايا طريق بشمال المدينة، يُرجَّح إنها من العهد الروماني.' },
-  { id: 'public-garden', group: 'حدائق وطبيعة', type: 'حديقة', name: 'الحديقة العامة', image: publicGarden, text: 'حديقة بمدخل مقنطر أخضر وذهبي على دوّار بوسط المدينة.' },
-  { id: 'martyrs-garden', group: 'حدائق وطبيعة', type: 'حديقة', name: 'حديقة الشهداء', image: martyrsGarden, text: 'حديقة على شارع رئيسي، وقريبة منها مئذنتين بيبيّنوا من الشارع.' },
-  { id: 'peoples-park', group: 'حدائق وطبيعة', type: 'حديقة', name: 'حديقة الشعب', image: peoplesPark, text: 'حديقة عامة بمدخل على شكل قوس، وجنبها دوّار بنصب حجري.' },
-  { id: 'aqil', group: 'حدائق وطبيعة', type: 'طبيعة', name: 'جبل الشيخ عقيل', icon: 'mountain', text: 'جبل ارتفاعه 534 م، والمدينة على سفحه الشرقي.' },
+  { id: 'fatima', where: 'مدينة الباب', slug: 'fatima-al-zahraa', group: 'مساجد', type: 'مسجد', name: 'جامع السيدة فاطمة الزهراء', image: fatimaMosque, text: 'واجهة حجرية مزخرفة بثلاث بوابات مقنطرة ولوحة باسم الجامع بخط ذهبي.' },
+  { id: 'minaret', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: '[اسم الجامع]', image: minaretMosque, text: 'جامع بمئذنة حجرية مربعة على أحد شوارع المدينة.' },
+  { id: 'gold-dome', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: '[اسم الجامع]', image: goldDomeMosque, text: 'جامع بقبة ذهبية ومئذنة عالية بتبيّن من بعيد.' },
+  { id: 'great-mosque', where: 'البلدة القديمة', group: 'مساجد', type: 'مسجد', name: 'الجامع الكبير (الأموي)', icon: 'dome', text: 'أقدم جوامع المدينة، بقلب البلدة القديمة.' },
+  { id: 'covered-souq', where: 'البلدة القديمة', group: 'أسواق', type: 'سوق', name: 'السوق المسقوف', icon: 'souq', text: 'عمره أكتر من 250 سنة، وفيه أكتر من 200 محل وحِرف قديمة.' },
+  { id: 'hal-souq', where: 'المنطقة الشرقية', group: 'أسواق', type: 'سوق', name: 'سوق الهال', icon: 'souq', text: 'افتتح بثمانينيات القرن الماضي، وفيه حوالي 285 محل للخضار والفواكه.' },
+  { id: 'marto-souq', where: 'المنطقة الشمالية', group: 'أسواق', type: 'سوق', name: 'سوق ساحة مرطو', icon: 'souq', text: 'سوق بالمنطقة الشمالية من المدينة.' },
+  { id: 'batnan', where: 'شمال المدينة', group: 'آثار', type: 'أثر', name: 'تل بطنان', icon: 'tell', text: 'تل أثري بشمال المدينة، فيه لقى من العهدين الحثي والآرامي.' },
+  { id: 'paved-road', where: 'شمال المدينة', group: 'آثار', type: 'أثر', name: 'الطريق المرصوف', icon: 'road', text: 'بقايا طريق بشمال المدينة، يُرجَّح إنها من العهد الروماني.' },
+  { id: 'public-garden', where: 'وسط المدينة', group: 'حدائق وطبيعة', type: 'حديقة', name: 'الحديقة العامة', image: publicGarden, text: 'حديقة بمدخل مقنطر أخضر وذهبي على دوّار بوسط المدينة.' },
+  { id: 'martyrs-garden', where: 'مدينة الباب', group: 'حدائق وطبيعة', type: 'حديقة', name: 'حديقة الشهداء', image: martyrsGarden, text: 'حديقة على شارع رئيسي، وقريبة منها مئذنتين بيبيّنوا من الشارع.' },
+  { id: 'peoples-park', where: 'مدينة الباب', group: 'حدائق وطبيعة', type: 'حديقة', name: 'حديقة الشعب', image: peoplesPark, text: 'حديقة عامة بمدخل على شكل قوس، وجنبها دوّار بنصب حجري.' },
+  { id: 'aqil', where: 'غرب المدينة', group: 'حدائق وطبيعة', type: 'طبيعة', name: 'جبل الشيخ عقيل', icon: 'mountain', text: 'جبل ارتفاعه 534 م، والمدينة على سفحه الشرقي.' },
 ]
 
 export const highlights = [
@@ -63,23 +63,18 @@ export const categories = [
   { id: 'land', label: 'المعالم', tag: 'معلم' },
   { id: 'market', label: 'الأسواق', tag: 'سوق' },
   { id: 'food', label: 'المطاعم', tag: 'مطعم' },
-  { id: 'health', label: 'المشافي', tag: 'مشفى' },
+  { id: 'health', label: 'الصحة', tag: 'صحة' },
 ]
 
-export const places = [
-  { cat: 'land', name: 'الجامع الكبير (الأموي)', where: 'البلدة القديمة' },
-  { cat: 'land', name: 'جامع السيدة فاطمة الزهراء', where: 'مدينة الباب' },
-  { cat: 'land', name: 'تل بطنان الأثري', where: 'شمال المدينة' },
-  { cat: 'land', name: 'جبل الشيخ عقيل', where: 'غرب المدينة' },
-  { cat: 'land', name: 'حديقة الشعب', where: 'مدينة الباب' },
-  { cat: 'market', name: 'السوق المسقوف', where: 'البلدة القديمة', text: 'عمره أكتر من 250 سنة، وفيه أكتر من 200 محل. فيه أسواق فرعية للقماش والخياطين والحدادين والنجارين والذهب واللحامين.' },
-  { cat: 'market', name: 'سوق الهال', where: 'المنطقة الشرقية', text: 'افتتح بثمانينيات القرن الماضي، وفيه حوالي 285 محل للخضار والفواكه.' },
-  { cat: 'market', name: 'سوق ساحة مرطو', where: 'المنطقة الشمالية', text: 'سوق بالمنطقة الشمالية من المدينة.' },
-  { cat: 'food', name: 'مطعم ومنتزه بوابة حلب', where: 'المحلق الغربي، مقابل مشفى الباب الوطني', text: 'مطعم ومنتزه فيه ألعاب للأطفال.' },
-  { cat: 'food', name: 'مطعم الوسيم', where: 'طريق حلب، مقابل سوق الهال الجديد', text: 'هاتف: ‎+963 991 969 313' },
-  { cat: 'food', name: 'مطعم برج اللحوم', where: 'قبل جامع فاطمة الزهراء بـ30 متر', text: 'مطعم لحوم ومشاوي.' },
-  { cat: 'health', name: 'مشفى الباب الوطني', where: 'المحلق الغربي', text: 'مشفى حكومي عام تأسس عام 2018، فيه 200 سرير و8 غرف عمليات و29 وحدة عناية مركزة، وخدماته مجانية مع طوارئ على مدار الساعة.' },
-  { cat: 'health', name: 'مشفى السلام', where: 'مدينة الباب', text: 'مشفى عام بيشتغل على مدار الساعة.' },
+const services = [
+  { id: 'bawabat-halab', cat: 'food', name: 'مطعم ومنتزه بوابة حلب', where: 'المحلق الغربي، مقابل مشفى الباب الوطني', text: 'مطعم ومنتزه فيه ألعاب للأطفال.' },
+  { id: 'al-waseem', cat: 'food', name: 'مطعم الوسيم', where: 'طريق حلب، مقابل سوق الهال الجديد', text: 'هاتف: ‎+963 991 969 313' },
+  { id: 'burj-al-luhoom', cat: 'food', name: 'مطعم برج اللحوم', where: 'قبل جامع فاطمة الزهراء بـ30 متر', text: 'مطعم لحوم ومشاوي.' },
+  { id: 'national-hospital', cat: 'health', name: 'مشفى الباب الوطني', where: 'المحلق الغربي', text: 'مشفى حكومي عام تأسس عام 2018، خدماته مجانية، وفيه عيادات بحجز مسبق وطوارئ على مدار الساعة.' },
+  { id: 'al-salam', cat: 'health', name: 'مشفى السلام الجراحي', where: 'مدينة الباب', text: 'مشفى خاص للجراحة العامة والنسائية والتوليد.' },
+  { id: 'health-centre', cat: 'health', name: 'مركز الباب الصحي', where: 'مدينة الباب', text: 'مركز رعاية صحية أولية فيه عيادة عامة ومتابعة لنمو الأطفال.' },
 ]
+
+export const places = [...landmarks.map((l) => ({ ...l, cat: l.group === 'أسواق' ? 'market' : 'land' })), ...services]
 
 export const mapLink = (name) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} الباب حلب`)}`
