@@ -44,7 +44,7 @@ function HeroSlider() {
             <span className="text-wheat-400">الباب</span>
           </h1>
           <Ornament className="rise my-7 justify-start [animation-delay:300ms]" />
-          <p className="rise text-xl leading-[1.9] font-light [animation-delay:450ms]">ذكرها ياقوت الحموي باسم «باب بُزاعة»، وهي اليوم من أكبر مدن ريف حلب وأقدمها.</p>
+          <p className="rise text-xl leading-[1.9] font-light [animation-delay:450ms]">ذكرها ياقوت الحموي باسم «باب بُزاعة»، وهي اليوم من أكبر مدن ريف حلب.</p>
           <div className="rise mt-9 flex flex-wrap gap-3 [animation-delay:600ms]">
             <Link to="/landmarks" className="bg-wheat-400 px-8 py-4 font-medium text-forest-900 transition hover:bg-wheat-100">
               اكتشف المعالم

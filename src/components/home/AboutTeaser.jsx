@@ -28,7 +28,7 @@ function AboutTeaser() {
             <h2 className="mt-4 text-5xl leading-[1.2] font-bold text-head md:text-6xl">
               بُليدة الأسواق،
               <br />
-              <span className="text-wheat-600 dark:text-wheat-400">بوابة الشمال</span>
+              <span className="text-wheat-600 dark:text-wheat-400">باب بُزاعة</span>
             </h2>
           </div>
           <p {...reveal(150)}>
@@ -68,7 +68,7 @@ function AboutTeaser() {
             </figure>
           </div>
           <div className={`absolute -bottom-6 left-1/2 -translate-x-1/2 border border-wheat-400 bg-forest-900 px-6 py-3 text-center whitespace-nowrap text-wheat-100 transition duration-1000 delay-700 ${shown ? 'opacity-100' : 'opacity-0'}`}>
-            <span className="text-2xl font-bold text-wheat-400">+1300</span> سنة من التاريخ المكتوب
+            فُتحت عام <span className="text-2xl font-bold text-wheat-400">638</span> م
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ function NameOrigin() {
   const fade = (delay) => ({ className: `transition duration-1000 ${shown ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`, style: { transitionDelay: `${delay}ms` } })
 
   return (
-    <section ref={ref} className="wrap flex flex-wrap items-center gap-14 py-28">
+    <section ref={ref} id="name" className="wrap flex scroll-mt-40 flex-wrap items-center gap-14 py-28">
       <div className="min-w-0 flex-[1_1_460px]">
         <div {...fade(0)}>
           <p className="text-sm tracking-[4px] text-eye">الاسم والتسمية</p>

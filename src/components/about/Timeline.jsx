@@ -35,7 +35,7 @@ function Step({ era, index }) {
 
 function Timeline() {
   return (
-    <section className="bg-alt py-28">
+    <section id="history" className="scroll-mt-40 bg-alt py-28">
       <div className="wrap max-w-5xl">
         <SectionHeading eyebrow="التاريخ" title="محطات من تاريخ المدينة" text="من التل الأثري بشمالها، للسوق المسقوف بقلب بلدتها القديمة." />
         <ol className="relative mt-16 flex flex-col gap-8 before:absolute before:inset-y-0 before:start-7 before:w-px before:bg-wheat-400 md:before:start-1/2">
