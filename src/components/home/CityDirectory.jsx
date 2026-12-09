@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IconArrowLeft, IconExternalLink, IconSearch } from '@tabler/icons-react'
 import { categories, placesOf, tagOf, mapLink } from '../../data/places'
-import { normalize } from '../../data/search'
+import { filterByQuery } from '../../data/search'
 import SectionHeading from '../ui/SectionHeading'
 import Framed from '../ui/Framed'
 import PlaceThumb from '../PlaceThumb'
@@ -11,7 +11,7 @@ import MapFrame from '../MapFrame'
 function CityDirectory() {
   const [active, setActive] = useState('all')
   const [query, setQuery] = useState('')
-  const shown = placesOf(active).filter((p) => normalize(p.name + p.where).includes(normalize(query.trim())))
+  const shown = filterByQuery(placesOf(active), query, (p) => p.where)
 
   return (
     <section aria-label="الخريطة والأماكن" className="bg-alt py-28">
