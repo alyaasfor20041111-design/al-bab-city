@@ -8,10 +8,10 @@ export const photos = { fatimaMosque, minaretMosque, goldDomeMosque, peoplesPark
 export const cityCenter = [36.3725, 37.5178]
 
 export const facts = [
-  { value: '38 كم', label: 'شمال شرق حلب' },
-  { value: '30 كم', label: 'جنوب الحدود التركية' },
-  { value: '63,069', label: 'نسمة (تعداد 2004)' },
-  { value: '534 م', label: 'جبل الشيخ عقيل' },
+  { icon: 'route', value: 38, unit: 'كم', label: 'عن مدينة حلب', note: 'باتجاه الشمال الشرقي' },
+  { icon: 'flag', value: 30, unit: 'كم', label: 'عن الحدود التركية', note: 'باتجاه الشمال' },
+  { icon: 'users', value: 63069, unit: 'نسمة', label: 'عدد السكان', note: 'حسب تعداد 2004' },
+  { icon: 'mountain', value: 534, unit: 'م', label: 'جبل الشيخ عقيل', note: 'المدينة على سفحه الشرقي' },
 ]
 
 export const landmarkTypes = ['الكل', 'مساجد', 'أسواق', 'آثار', 'حدائق وطبيعة']
