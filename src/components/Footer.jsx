@@ -10,9 +10,6 @@ function Footer() {
       <StarPattern opacity={0.08} />
       <div className="wrap flex flex-col items-center py-20 text-center">
         <Logo className="[&>span:first-child]:w-28 [&>span:last-child]:text-3xl" />
-        <p className="mt-10 text-4xl font-bold md:text-5xl">
-          سكّر الباب، <span className="text-wheat-400">ورجع زورنا</span>
-        </p>
         <Ornament className="mt-8" />
         <nav className="mt-8 flex flex-wrap justify-center gap-8">
           {links.map((link) => (

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { IconMenu2, IconX } from '@tabler/icons-react'
+import { IconMenu2, IconSearch, IconX } from '@tabler/icons-react'
 import ThemeToggle from './ThemeToggle'
 import Logo from './ui/Logo'
+import SearchPanel from './SearchPanel'
 
 export const links = [
   { to: '/', label: 'الرئيسية' },
@@ -23,6 +24,8 @@ function NavLinks({ items, onClick }) {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [searching, setSearching] = useState(false)
+  const closeSearch = useCallback(() => setSearching(false), [])
 
   return (
     <header className="sticky top-0 z-[1000] border-b-[3px] border-double border-wheat-400 bg-forest-900 text-wheat-100">
@@ -49,9 +52,16 @@ function Header() {
           <nav className="hidden gap-8 md:flex">
             <NavLinks items={links.slice(2)} />
           </nav>
-          <ThemeToggle />
+          <div className="flex gap-2">
+            <button type="button" onClick={() => setSearching(!searching)} aria-label="بحث" aria-expanded={searching} className={`grid size-11 place-items-center border border-wheat-400 transition ${searching ? 'bg-wheat-400 text-forest-900' : 'text-wheat-400 hover:bg-wheat-400 hover:text-forest-900'}`}>
+              {searching ? <IconX size={20} /> : <IconSearch size={20} />}
+            </button>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
+
+      {searching && <SearchPanel onClose={closeSearch} />}
 
       {open && (
         <nav className="wrap flex flex-col gap-4 border-t border-wheat-400/25 py-5 md:hidden">
