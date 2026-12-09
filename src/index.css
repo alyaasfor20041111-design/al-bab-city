@@ -102,3 +102,53 @@
 
 
 
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility kenburns {
+  animation: kenburns 8s ease-out both;
+}
+
+@utility rise {
+  animation: rise 0.9s ease-out both;
+}
+
+@utility fill-bar {
+  transform-origin: right;
+  animation: fill var(--slide-ms) linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .rise,
+  .fill-bar {
+    animation: none;
+  }
+}
