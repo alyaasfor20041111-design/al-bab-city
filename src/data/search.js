@@ -18,7 +18,7 @@ const pages = [
 
 const index = [
   ...pages,
-  ...landmarks.filter((l) => !l.name.startsWith('[')).map((l) => ({ name: l.name, tag: l.type, where: l.text, to: l.slug ? `/landmarks/${l.slug}` : '/landmarks' })),
+  ...landmarks.map((l) => ({ name: l.name, tag: l.type, where: l.text, to: l.slug ? `/landmarks/${l.slug}` : '/landmarks' })),
   ...places.filter((p) => !p.group).map((p) => ({ name: p.name, tag: tagOf[p.cat], where: p.where, to: '/directory' })),
 ]
   .filter((item, i, all) => all.findIndex((other) => other.name === item.name) === i)

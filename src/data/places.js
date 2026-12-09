@@ -5,8 +5,6 @@ import peoplesPark from '../assets/images/peoples-park.jpg'
 import publicGarden from '../assets/images/public-garden.jpg'
 import martyrsGarden from '../assets/images/martyrs-garden.jpg'
 
-export const photos = { fatimaMosque, minaretMosque, goldDomeMosque, peoplesPark }
-
 export const cityCenter = [36.3725, 37.5178]
 
 export const facts = [
@@ -18,12 +16,12 @@ export const facts = [
 
 export const landmarkTypes = ['الكل', 'مساجد', 'أسواق', 'آثار', 'حدائق وطبيعة']
 
-export const landmarks = [
+const allLandmarks = [
   { id: 'fatima', where: 'مدينة الباب', slug: 'fatima-al-zahraa', group: 'مساجد', type: 'مسجد', name: 'جامع السيدة فاطمة الزهراء', image: fatimaMosque, text: 'واجهة حجرية مزخرفة بثلاث بوابات مقنطرة ولوحة باسم الجامع بخط ذهبي.' },
-  { id: 'minaret', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: '[اسم الجامع]', image: minaretMosque, text: 'جامع بمئذنة حجرية مربعة على أحد شوارع المدينة.' },
-  { id: 'gold-dome', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: '[اسم الجامع]', image: goldDomeMosque, text: 'جامع بقبة ذهبية ومئذنة عالية بتبيّن من بعيد.' },
-  { id: 'great-mosque', where: 'البلدة القديمة', group: 'مساجد', type: 'مسجد', name: 'الجامع الكبير (الأموي)', icon: 'dome', text: 'أقدم جوامع المدينة، بقلب البلدة القديمة.' },
-  { id: 'covered-souq', where: 'البلدة القديمة', group: 'أسواق', type: 'سوق', name: 'السوق المسقوف', icon: 'souq', text: 'عمره أكتر من 250 سنة، وفيه أكتر من 200 محل وحِرف قديمة.' },
+  { id: 'minaret', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: null, image: minaretMosque, text: 'جامع بمئذنة حجرية مربعة على أحد شوارع المدينة.' },
+  { id: 'gold-dome', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: null, image: goldDomeMosque, text: 'جامع بقبة ذهبية ومئذنة عالية بتبيّن من بعيد.' },
+  { id: 'great-mosque', where: 'البلدة القديمة', group: 'مساجد', type: 'مسجد', name: 'الجامع الكبير (الأموي)', icon: 'dome', text: 'جامع أثري بالبلدة القديمة، من أكبر صروح المدينة التاريخية وأهمها.' },
+  { id: 'covered-souq', where: 'البلدة القديمة', group: 'أسواق', type: 'سوق', name: 'السوق المسقوف', icon: 'souq', text: 'أقدم أسواق المدينة، عمره أكتر من 250 سنة، وفيه أكتر من 200 محل.' },
   { id: 'hal-souq', where: 'المنطقة الشرقية', group: 'أسواق', type: 'سوق', name: 'سوق الهال', icon: 'souq', text: 'افتتح بثمانينيات القرن الماضي، وفيه حوالي 285 محل للخضار والفواكه.' },
   { id: 'marto-souq', where: 'المنطقة الشمالية', group: 'أسواق', type: 'سوق', name: 'سوق ساحة مرطو', icon: 'souq', text: 'سوق بالمنطقة الشمالية من المدينة.' },
   { id: 'batnan', where: 'شمال المدينة', group: 'آثار', type: 'أثر', name: 'تل بطنان', icon: 'tell', text: 'تل أثري بشمال المدينة، فيه لقى من العهدين الحثي والآرامي.' },
@@ -34,12 +32,9 @@ export const landmarks = [
   { id: 'aqil', where: 'غرب المدينة', group: 'حدائق وطبيعة', type: 'طبيعة', name: 'جبل الشيخ عقيل', icon: 'mountain', text: 'جبل ارتفاعه 534 م، والمدينة على سفحه الشرقي.' },
 ]
 
-export const highlights = [
-  { name: 'الجامع الكبير', text: 'الجامع الأموي بالبلدة القديمة، قلب المدينة الأقدم.' },
-  { name: 'السوق المسقوف', text: 'أكتر من 250 سنة، وفيه أكتر من 200 محل وحرف قديمة.' },
-  { name: 'تل بطنان', text: 'تل أثري بشمال المدينة، فيه لقى من العهدين الحثي والآرامي.' },
-  { name: 'الطريق المرصوف', text: 'بقايا طريق بشمال المدينة، يُرجَّح إنها من العهد الروماني.' },
-]
+export const landmarks = allLandmarks.filter((l) => l.name)
+
+export const landmarksOf = (group) => (group === landmarkTypes[0] ? landmarks : landmarks.filter((l) => l.group === group))
 
 export const landmarkDetails = {
   'fatima-al-zahraa': {

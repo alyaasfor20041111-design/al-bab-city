@@ -9,9 +9,18 @@ import Rosette from '../components/ui/Rosette'
 import Framed from '../components/ui/Framed'
 import NameOrigin from '../components/about/NameOrigin'
 import Timeline from '../components/about/Timeline'
-import PageNav from '../components/about/PageNav'
-import Reveal from '../components/about/Reveal'
-import Sources from '../components/about/Sources'
+import PageNav from '../components/ui/PageNav'
+import Reveal from '../components/ui/Reveal'
+import Sources from '../components/ui/Sources'
+
+const sections = [
+  { id: 'name', label: 'الاسم' },
+  { id: 'history', label: 'التاريخ' },
+  { id: 'geography', label: 'الجغرافيا' },
+  { id: 'economy', label: 'الاقتصاد' },
+  { id: 'districts', label: 'الأحياء' },
+  { id: 'sources', label: 'المصادر' },
+]
 
 const geoIcons = [IconMapPin, IconMountain, IconDroplet, IconUsers]
 const ecoIcons = [IconPlant2, IconTrees, IconMilk, IconHammer]
@@ -29,7 +38,7 @@ function About() {
     <>
       <title>عن المدينة — مدينة الباب</title>
       <PageBanner image={cityPanorama} alt="منظر عام لمدينة الباب" eyebrow="عن المدينة" title="حكاية الباب" text="من «باب بُزاعة» بمعجم البلدان، لمدينة من أكبر مدن ريف حلب اليوم." crumbs={[{ label: 'الرئيسية', to: '/' }, { label: 'عن المدينة' }]} />
-      <PageNav />
+      <PageNav items={sections} />
 
       <NameOrigin />
       <Timeline />
@@ -92,7 +101,7 @@ function About() {
         </Reveal>
       </section>
 
-      <Sources />
+      <Sources ids={['yaqut', 'jubayr', 'discover', 'wiki', 'sham', 'sy24', 'enab-hal', 'hikma']} text="كل معلومة بهالصفحة إلها مصدر. والمعلومات اللي المصادر مختلفة عليها، متل المساحة والارتفاع، ما حطيناها." />
     </>
   )
 }

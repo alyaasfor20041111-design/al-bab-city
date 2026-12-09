@@ -2,7 +2,7 @@ import Rosette from './ui/Rosette'
 import LineIcon from './ui/LineIcon'
 import StarPattern from './ui/StarPattern'
 
-function LandmarkCard({ item }) {
+function LandmarkCard({ item, children }) {
   return (
     <article className="group relative flex h-full flex-col border border-wheat-400 bg-card p-2.5 transition duration-500 hover:-translate-y-1.5">
       <div className="rounded-t-full border border-wheat-400/50 p-1.5">
@@ -26,6 +26,7 @@ function LandmarkCard({ item }) {
         <span className="text-sm tracking-[2px] text-eye">{item.type}</span>
         <h3 className="mt-1.5 text-2xl font-bold text-head">{item.name}</h3>
         <p className="mt-2 leading-[1.8] text-mut">{item.text}</p>
+        {children}
       </div>
     </article>
   )

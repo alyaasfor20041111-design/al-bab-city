@@ -11,6 +11,7 @@ export const router = createBrowserRouter(
       children: [
         { index: true, element: <Home /> },
         page('about', () => import('./pages/About')),
+        page('landmarks', () => import('./pages/Landmarks')),
         { path: '*', element: <Navigate to="/" replace /> },
       ],
     },
