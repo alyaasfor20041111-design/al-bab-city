@@ -63,13 +63,18 @@ export const categories = [
 
 const services = [
   { id: 'bawabat-halab', cat: 'food', name: 'مطعم ومنتزه بوابة حلب', where: 'المحلق الغربي، مقابل مشفى الباب الوطني', text: 'مطعم ومنتزه فيه ألعاب للأطفال.' },
-  { id: 'al-waseem', cat: 'food', name: 'مطعم الوسيم', where: 'طريق حلب، مقابل سوق الهال الجديد', text: 'هاتف: ‎+963 991 969 313' },
+  { id: 'al-waseem', cat: 'food', name: 'مطعم الوسيم', where: 'طريق حلب، مقابل سوق الهال الجديد', phone: '+963991969313' },
   { id: 'burj-al-luhoom', cat: 'food', name: 'مطعم برج اللحوم', where: 'قبل جامع فاطمة الزهراء بـ30 متر' },
-  { id: 'national-hospital', cat: 'health', name: 'مشفى الباب الوطني', where: 'المحلق الغربي', text: 'مشفى حكومي عام تأسس عام 2018، خدماته مجانية، وفيه عيادات بحجز مسبق وطوارئ على مدار الساعة.' },
-  { id: 'al-salam', cat: 'health', name: 'مشفى السلام الجراحي', where: 'مدينة الباب', text: 'مشفى خاص للجراحة العامة والنسائية والتوليد.' },
-  { id: 'health-centre', cat: 'health', name: 'مركز الباب الصحي', where: 'مدينة الباب', text: 'مركز رعاية صحية أولية فيه عيادة عامة ومتابعة لنمو الأطفال.' },
+  { id: 'national-hospital', cat: 'health', name: 'مشفى الباب الوطني', where: 'المنطقة الغربية', text: 'مشفى حكومي افتُتح سنة 2006 بسعة 200 سرير، وفيه مركز لغسيل الكلى.' },
+  { id: 'al-salam', cat: 'health', name: 'مشفى السلام الجراحي', where: 'مدينة الباب', text: 'مشفى للجراحة العامة والنسائية والتوليد.' },
+  { id: 'health-centre', cat: 'health', name: 'مركز الباب الصحي', where: 'مدينة الباب', text: 'مركز رعاية صحية أولية فيه عيادة خارجية عامة ومتابعة لنمو الأطفال، بالتنسيق مع وزارة الصحة.' },
+  { id: 'mental-health', cat: 'health', name: 'مركز الباب للصحة النفسية', where: 'مدينة الباب', text: 'مركز متخصص بالصحة النفسية، فيه قسم إقامة للمرضى.' },
 ]
 
 export const places = [...landmarks.map((l) => ({ ...l, cat: l.group === 'أسواق' ? 'market' : 'land' })), ...services]
+
+export const placesOf = (cat) => (cat === 'all' ? places : places.filter((p) => p.cat === cat))
+
+export const tagOf = Object.fromEntries(categories.map((c) => [c.id, c.tag]))
 
 export const mapLink = (name) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} الباب حلب`)}`

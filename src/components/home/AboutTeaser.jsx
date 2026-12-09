@@ -61,7 +61,7 @@ function AboutTeaser() {
           <div aria-hidden="true" className={`absolute -top-6 -right-6 h-2/3 w-2/3 border border-wheat-400 transition duration-1000 ${shown ? 'opacity-100' : 'opacity-0'}`} />
           <div className="relative grid grid-cols-[1.2fr_1fr] items-end gap-5">
             <figure className={`overflow-hidden rounded-t-full border border-wheat-400 p-2 transition duration-1000 ease-out ${shown ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}>
-              <img src={aerialCenter} alt="وسط مدينة الباب من الأعلى" loading="lazy" className="aspect-[3/4] w-full rounded-t-full object-cover" />
+              <img src={aerialCenter} alt="مدينة الباب من الأعلى" loading="lazy" className="aspect-[3/4] w-full rounded-t-full object-cover" />
             </figure>
             <figure className={`mb-16 overflow-hidden rounded-t-full border border-wheat-400 p-2 transition duration-1000 ease-out delay-300 ${shown ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0'}`}>
               <img src={mainStreet} alt="شارع من شوارع مدينة الباب" loading="lazy" className="aspect-[3/4] w-full rounded-t-full object-cover" />

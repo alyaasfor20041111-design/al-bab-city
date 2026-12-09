@@ -1,8 +1,6 @@
-import { landmarks, places, categories } from './places'
+import { landmarks, places, tagOf } from './places'
 
-const tagOf = Object.fromEntries(categories.map((c) => [c.id, c.tag]))
-
-const normalize = (text) =>
+export const normalize = (text) =>
   text
     .replace(/[ً-ْـ]/g, '')
     .replace(/[أإآ]/g, 'ا')
