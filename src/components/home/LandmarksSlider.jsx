@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
-import { landmarks, landmarkTypes } from '../../data/places'
+import { landmarkTypes, landmarksOf } from '../../data/places'
 import SectionHeading from '../ui/SectionHeading'
+import FilterTabs from '../ui/FilterTabs'
 import LandmarkCard from '../LandmarkCard'
 
-const ALL = landmarkTypes[0]
-const countOf = (type) => (type === ALL ? landmarks.length : landmarks.filter((l) => l.group === type).length)
-
 function LandmarksSlider() {
-  const [group, setGroup] = useState(ALL)
+  const [group, setGroup] = useState(landmarkTypes[0])
   const [position, setPosition] = useState({ first: 0, visible: 1 })
   const track = useRef(null)
-  const shown = group === ALL ? landmarks : landmarks.filter((l) => l.group === group)
+  const shown = landmarksOf(group)
 
   const measure = () => {
     const el = track.current
@@ -43,12 +41,8 @@ function LandmarksSlider() {
       <div className="wrap">
         <SectionHeading eyebrow="المعالم" title="معالم المدينة" text="مساجد وأسواق ومواقع أثرية وحدائق، من البلدة القديمة لتل بطنان بشمال المدينة." />
 
-        <div role="tablist" aria-label="فلترة المعالم" className="mt-12 flex flex-wrap justify-center gap-2">
-          {landmarkTypes.map((type) => (
-            <button key={type} type="button" role="tab" aria-selected={group === type} onClick={() => setGroup(type)} className={`border px-5 py-2.5 transition ${group === type ? 'border-forest-500 bg-forest-500 text-wheat-100 dark:border-wheat-400 dark:bg-wheat-400 dark:text-forest-900' : 'border-wheat-400 text-ink hover:bg-alt'}`}>
-              {type} <span className="text-sm opacity-70">· {countOf(type)}</span>
-            </button>
-          ))}
+        <div className="mt-12">
+          <FilterTabs value={group} onChange={setGroup} />
         </div>
 
         <div
