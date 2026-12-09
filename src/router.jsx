@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter } from 'react-router-dom'
 import App from './App'
 import Home from './pages/Home'
 
@@ -13,7 +13,7 @@ export const router = createBrowserRouter(
         page('about', () => import('./pages/About')),
         page('landmarks', () => import('./pages/Landmarks')),
         page('directory', () => import('./pages/Directory')),
-        { path: '*', element: <Navigate to="/" replace /> },
+        page('*', () => import('./pages/NotFound')),
       ],
     },
   ],

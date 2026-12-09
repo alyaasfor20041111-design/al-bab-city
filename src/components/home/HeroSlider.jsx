@@ -37,9 +37,9 @@ function HeroSlider() {
 
       <div className="wrap w-full pt-20 pb-48 md:py-24">
         <div className="max-w-xl">
-          <p className="rise text-sm tracking-[4px] text-wheat-400">ريف حلب الشمالي · سوريا</p>
+          <p className="rise text-sm tracking-[4px] text-wheat-400">محافظة حلب · سوريا</p>
           <h1 className="rise mt-4 text-7xl leading-[1.05] font-bold [animation-delay:150ms] md:text-[112px]">
-            مدينة
+            مدينة{' '}
             <br />
             <span className="text-wheat-400">الباب</span>
           </h1>

@@ -17,7 +17,7 @@ export const facts = [
 export const landmarkTypes = ['الكل', 'مساجد', 'أسواق', 'آثار', 'حدائق وطبيعة']
 
 const allLandmarks = [
-  { id: 'fatima', where: 'مدينة الباب', slug: 'fatima-al-zahraa', group: 'مساجد', type: 'مسجد', name: 'جامع السيدة فاطمة الزهراء', image: fatimaMosque, text: 'واجهة حجرية مزخرفة بثلاث بوابات مقنطرة ولوحة باسم الجامع بخط ذهبي.' },
+  { id: 'fatima', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: 'جامع السيدة فاطمة الزهراء', image: fatimaMosque, text: 'واجهة حجرية مزخرفة بثلاث بوابات مقنطرة ولوحة باسم الجامع بخط ذهبي.' },
   { id: 'minaret', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: null, image: minaretMosque, text: 'جامع بمئذنة حجرية مربعة على أحد شوارع المدينة.' },
   { id: 'gold-dome', where: 'مدينة الباب', group: 'مساجد', type: 'مسجد', name: null, image: goldDomeMosque, text: 'جامع بقبة ذهبية ومئذنة عالية بتبيّن من بعيد.' },
   { id: 'great-mosque', where: 'البلدة القديمة', group: 'مساجد', type: 'مسجد', name: 'الجامع الكبير (الأموي)', icon: 'dome', text: 'جامع أثري بالبلدة القديمة، من أكبر صروح المدينة التاريخية وأهمها.' },
@@ -35,23 +35,6 @@ const allLandmarks = [
 export const landmarks = allLandmarks.filter((l) => l.name)
 
 export const landmarksOf = (group) => (group === landmarkTypes[0] ? landmarks : landmarks.filter((l) => l.group === group))
-
-export const landmarkDetails = {
-  'fatima-al-zahraa': {
-    summary: 'من أجمل واجهات المدينة الحجرية، بثلاث بوابات مقنطرة ونقوش هندسية.',
-    about: '[نبذة عن تاريخ الجامع وسنة بنائه — بانتظار المعلومات الموثّقة]',
-    info: [
-      { label: 'النوع', value: 'مسجد' },
-      { label: 'المدينة', value: 'الباب · محافظة حلب' },
-      { label: 'بالجوار', value: 'مطعم برج اللحوم، قبل الجامع بـ30 متر' },
-    ],
-    features: [
-      { title: 'ثلاث بوابات مقنطرة', text: 'أبواب خشب غامقة بزخارف معدنية ذهبية، جوّا أقواس حجرية.' },
-      { title: 'واجهة منقوشة', text: 'حجر منحوت بنقوش هندسية متكررة فوق البوابات.' },
-      { title: 'لوحة الاسم', text: 'اسم الجامع مكتوب بخط عربي ذهبي على لوحة كحلية فوق المدخل.' },
-    ],
-  },
-}
 
 export const categories = [
   { id: 'all', label: 'الكل' },
