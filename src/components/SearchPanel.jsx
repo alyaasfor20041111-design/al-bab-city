@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { IconSearch } from '@tabler/icons-react'
 import { search } from '../data/search'
 
@@ -8,7 +8,15 @@ const suggestions = ['السوق المسقوف', 'مشفى', 'جامع', 'مط�
 function SearchPanel({ onClose }) {
   const [query, setQuery] = useState('')
   const input = useRef(null)
+  const navigate = useNavigate()
   const results = search(query)
+
+  const openFirst = (e) => {
+    e.preventDefault()
+    if (!results.length) return
+    navigate(results[0].to)
+    onClose()
+  }
 
   useEffect(() => {
     input.current.focus()
@@ -20,7 +28,7 @@ function SearchPanel({ onClose }) {
   return (
     <div className="border-t border-wheat-400/25 bg-forest-900 pb-7">
       <div className="wrap max-w-3xl pt-6">
-        <form role="search" onSubmit={(e) => e.preventDefault()} className="flex items-center gap-3 border border-wheat-400 bg-forest-500/40 px-5 focus-within:bg-forest-500/70">
+        <form role="search" onSubmit={openFirst} className="flex items-center gap-3 border border-wheat-400 bg-forest-500/40 px-5 focus-within:bg-forest-500/70">
           <IconSearch size={22} className="shrink-0 text-wheat-400" />
           <label htmlFor="site-search" className="sr-only">
             ابحث بالموقع

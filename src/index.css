@@ -267,3 +267,20 @@
 .leaflet-control-attribution a {
   color: var(--head);
 }
+
+@keyframes flash {
+  0%,
+  100% {
+    outline-color: transparent;
+  }
+  20%,
+  60% {
+    outline-color: var(--color-wheat-400);
+  }
+}
+
+@utility flash {
+  outline: 3px solid transparent;
+  outline-offset: 6px;
+  animation: flash 2.4s ease-in-out;
+}

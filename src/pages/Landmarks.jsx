@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { IconMapPin } from '@tabler/icons-react'
 import { landmarkTypes, landmarksOf, mapLink } from '../data/places'
 import { oldTown, outskirts } from '../data/landmarkStories'
@@ -12,20 +12,24 @@ import Framed from '../components/ui/Framed'
 import LineIcon from '../components/ui/LineIcon'
 import Rosette from '../components/ui/Rosette'
 import Reveal from '../components/ui/Reveal'
-import Sources from '../components/ui/Sources'
 import LandmarkCard from '../components/LandmarkCard'
 import { count } from '../utils/count'
+import { useHashTarget } from '../hooks/useHashTarget'
 
 const sections = [
   { id: 'all', label: 'كل المعالم' },
   { id: 'old-town', label: 'البلدة القديمة' },
   { id: 'outskirts', label: 'آثار وطبيعة' },
-  { id: 'sources', label: 'المصادر' },
 ]
 
 function Landmarks() {
   const [group, setGroup] = useState(landmarkTypes[0])
   const shown = landmarksOf(group)
+  const target = useHashTarget()
+
+  useEffect(() => {
+    if (target) setGroup(landmarkTypes[0])
+  }, [target])
 
   return (
     <>
@@ -43,7 +47,7 @@ function Landmarks() {
         </p>
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((item, i) => (
-            <li key={`${group}-${item.id}`} className="rise" style={{ animationDelay: `${i * 80}ms` }}>
+            <li key={`${group}-${item.id}`} data-target={item.id} className="rise scroll-mt-40" style={{ animationDelay: `${i * 80}ms` }}>
               <LandmarkCard item={item}>
                 <div className="mt-auto pt-5">
                   <a href={mapLink(item.name)} target="_blank" rel="noreferrer" aria-label={`${item.name} على الخريطة`} className="inline-flex items-center gap-1.5 border border-wheat-400 px-4 py-2 text-sm text-head transition hover:bg-wheat-400 hover:text-forest-900">
@@ -113,8 +117,6 @@ function Landmarks() {
           ))}
         </ol>
       </section>
-
-      <Sources ids={['discover', 'wiki', 'sy24', 'enab-hal', 'enab-mosque']} text="معلومات المعالم من هالمصادر. ووصف الجوامع والحدائق اللي إلها صور مأخوذ من صورها، والجامعين اللي لسا ما عرفنا اسمهن ما حطيناهن." />
     </>
   )
 }

@@ -1,0 +1,1 @@
+export const iconButton = (active) => `grid size-11 shrink-0 place-items-center border border-wheat-400 transition ${active ? 'bg-wheat-400 text-forest-900' : 'text-wheat-400 hover:bg-wheat-400 hover:text-forest-900'}`

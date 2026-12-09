@@ -1,24 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { IconExternalLink, IconLayoutGrid, IconMapPin, IconPhone, IconSearch } from '@tabler/icons-react'
 import { categories, placesOf, tagOf, mapLink } from '../data/places'
-import { normalize } from '../data/search'
+import { filterByQuery } from '../data/search'
 import mainStreet from '../assets/images/main-street.jpg'
 import PageBanner from '../components/ui/PageBanner'
-import PageNav from '../components/ui/PageNav'
 import SectionHeading from '../components/ui/SectionHeading'
 import LineIcon from '../components/ui/LineIcon'
-import Sources from '../components/ui/Sources'
 import PlaceThumb from '../components/PlaceThumb'
 import MapFrame from '../components/MapFrame'
 import { count } from '../utils/count'
 
-const sections = [
-  { id: 'places', label: 'الأماكن' },
-  { id: 'sources', label: 'المصادر' },
-]
-
 const icons = { land: 'dome', market: 'souq', food: 'food', health: 'health' }
-const sourceIds = ['wiki', 'discover', 'sy24', 'enab-hal', 'enab-mosque', 'aksalser', 'alameen', 'who', 'uossm', 'lokman', 'guru']
 
 function CategoryTile({ category, active, onSelect }) {
   return (
@@ -64,15 +57,23 @@ function PlaceItem({ place, index }) {
 }
 
 function Directory() {
+  const [params] = useSearchParams()
   const [active, setActive] = useState('all')
-  const [query, setQuery] = useState('')
-  const shown = placesOf(active).filter((p) => normalize(`${p.name} ${p.where} ${p.text ?? ''}`).includes(normalize(query.trim())))
+  const [query, setQuery] = useState(params.get('q') ?? '')
+
+  useEffect(() => {
+    const q = params.get('q')
+    if (q === null) return
+    setActive('all')
+    setQuery(q)
+    document.getElementById('places').scrollIntoView({ behavior: 'smooth' })
+  }, [params])
+  const shown = filterByQuery(placesOf(active), query, (p) => `${p.where} ${p.text ?? ''}`)
 
   return (
     <>
       <title>دليل المدينة — مدينة الباب</title>
       <PageBanner image={mainStreet} alt="شارع من شوارع مدينة الباب" eyebrow="دليل المدينة" title="دليل الباب" text="المعالم والأسواق والمطاعم والمراكز الصحية بمكان واحد، مع الخريطة." crumbs={[{ label: 'الرئيسية', to: '/' }, { label: 'دليل المدينة' }]} />
-      <PageNav items={sections} />
 
       <section id="places" className="wrap scroll-mt-40 py-28">
         <SectionHeading eyebrow="الأقسام" title="شو بدك تلاقي؟" text="اختاري القسم أو ابحثي بالاسم، وكل مكان إله زر بيفتحه على Google Maps." />
@@ -103,8 +104,6 @@ function Directory() {
           <MapFrame className="lg:sticky lg:top-40" />
         </div>
       </section>
-
-      <Sources ids={sourceIds} text="معلومات الأماكن من هالمصادر. ووصف الجوامع والحدائق اللي إلها صور مأخوذ من صورها." />
     </>
   )
 }

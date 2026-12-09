@@ -11,7 +11,6 @@ import NameOrigin from '../components/about/NameOrigin'
 import Timeline from '../components/about/Timeline'
 import PageNav from '../components/ui/PageNav'
 import Reveal from '../components/ui/Reveal'
-import Sources from '../components/ui/Sources'
 
 const sections = [
   { id: 'name', label: 'الاسم' },
@@ -19,7 +18,6 @@ const sections = [
   { id: 'geography', label: 'الجغرافيا' },
   { id: 'economy', label: 'الاقتصاد' },
   { id: 'districts', label: 'الأحياء' },
-  { id: 'sources', label: 'المصادر' },
 ]
 
 const geoIcons = [IconMapPin, IconMountain, IconDroplet, IconUsers]
@@ -100,8 +98,6 @@ function About() {
           </Framed>
         </Reveal>
       </section>
-
-      <Sources ids={['yaqut', 'jubayr', 'discover', 'wiki', 'sham', 'sy24', 'enab-hal', 'hikma']} text="كل معلومة بهالصفحة إلها مصدر. والمعلومات اللي المصادر مختلفة عليها، متل المساحة والارتفاع، ما حطيناها." />
     </>
   )
 }

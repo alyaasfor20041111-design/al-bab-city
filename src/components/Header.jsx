@@ -4,6 +4,7 @@ import { IconMenu2, IconSearch, IconX } from '@tabler/icons-react'
 import ThemeToggle from './ThemeToggle'
 import Logo from './ui/Logo'
 import SearchPanel from './SearchPanel'
+import { iconButton } from './ui/iconButton'
 
 export const links = [
   { to: '/', label: 'الرئيسية' },
@@ -12,20 +13,18 @@ export const links = [
   { to: '/directory', label: 'دليل المدينة' },
 ]
 
-const linkClass = ({ isActive }) => `border-b-2 pb-1.5 transition ${isActive ? 'border-wheat-400 text-wheat-400' : 'border-transparent hover:text-wheat-400'}`
-
-function NavLinks({ items, onClick }) {
-  return items.map((link) => (
-    <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={onClick} className={linkClass}>
-      {link.label}
-    </NavLink>
-  ))
-}
+const linkClass = ({ isActive }) => `flex h-11 items-center border px-4 transition ${isActive ? 'border-wheat-400 text-wheat-400' : 'border-transparent hover:border-wheat-400/40 hover:text-wheat-400'}`
 
 function Header() {
-  const [open, setOpen] = useState(false)
+  const [menu, setMenu] = useState(false)
   const [searching, setSearching] = useState(false)
   const closeSearch = useCallback(() => setSearching(false), [])
+  const closeMenu = () => setMenu(false)
+
+  const toggle = (panel) => {
+    setSearching(panel === 'search' && !searching)
+    setMenu(panel === 'menu' && !menu)
+  }
 
   return (
     <header className="sticky top-0 z-[1000] border-b-[3px] border-double border-wheat-400 bg-forest-900 text-wheat-100">
@@ -36,36 +35,39 @@ function Header() {
         </div>
       </div>
 
-      <div className="wrap grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-3">
-        <nav className="hidden gap-8 md:flex">
-          <NavLinks items={links.slice(0, 2)} />
-        </nav>
-        <button type="button" onClick={() => setOpen(!open)} aria-label="القائمة" aria-expanded={open} className="grid size-11 place-items-center border border-wheat-400 text-wheat-400 md:hidden">
-          {open ? <IconX size={22} /> : <IconMenu2 size={22} />}
-        </button>
-
-        <Link to="/" aria-label="الصفحة الرئيسية">
-          <Logo />
+      <div className="wrap flex items-center justify-between gap-6 py-3.5">
+        <Link to="/" aria-label="الصفحة الرئيسية" onClick={closeMenu}>
+          <Logo row />
         </Link>
 
-        <div className="flex items-center justify-end gap-8">
-          <nav className="hidden gap-8 md:flex">
-            <NavLinks items={links.slice(2)} />
-          </nav>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => setSearching(!searching)} aria-label="بحث" aria-expanded={searching} className={`grid size-11 place-items-center border border-wheat-400 transition ${searching ? 'bg-wheat-400 text-forest-900' : 'text-wheat-400 hover:bg-wheat-400 hover:text-forest-900'}`}>
-              {searching ? <IconX size={20} /> : <IconSearch size={20} />}
-            </button>
-            <ThemeToggle />
-          </div>
+        <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 lg:flex">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => toggle('search')} aria-label="بحث" aria-expanded={searching} className={iconButton(searching)}>
+            {searching ? <IconX size={20} /> : <IconSearch size={20} />}
+          </button>
+          <ThemeToggle />
+          <button type="button" onClick={() => toggle('menu')} aria-label="القائمة" aria-expanded={menu} className={`${iconButton(menu)} lg:hidden`}>
+            {menu ? <IconX size={20} /> : <IconMenu2 size={20} />}
+          </button>
         </div>
       </div>
 
       {searching && <SearchPanel onClose={closeSearch} />}
 
-      {open && (
-        <nav className="wrap flex flex-col gap-4 border-t border-wheat-400/25 py-5 md:hidden">
-          <NavLinks items={links} onClick={() => setOpen(false)} />
+      {menu && (
+        <nav aria-label="القائمة الرئيسية" className="wrap flex flex-col border-t border-wheat-400/25 py-3 lg:hidden">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={closeMenu} className={({ isActive }) => `flex h-12 items-center border-b border-wheat-400/15 px-2 transition last:border-0 ${isActive ? 'text-wheat-400' : 'hover:text-wheat-400'}`}>
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
       )}
     </header>

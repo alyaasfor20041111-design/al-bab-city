@@ -1,6 +1,6 @@
 import { landmarks, places, tagOf } from './places'
 
-export const normalize = (text) =>
+const normalize = (text) =>
   text
     .replace(/[ً-ْـ]/g, '')
     .replace(/[أإآ]/g, 'ا')
@@ -16,14 +16,15 @@ const pages = [
 
 const index = [
   ...pages,
-  ...landmarks.map((l) => ({ name: l.name, tag: l.type, where: l.text, to: '/landmarks' })),
-  ...places.filter((p) => !p.group).map((p) => ({ name: p.name, tag: tagOf[p.cat], where: p.where, to: '/directory' })),
-]
-  .filter((item, i, all) => all.findIndex((other) => other.name === item.name) === i)
-  .map((item) => ({ ...item, key: normalize(`${item.name} ${item.tag} ${item.where}`) }))
+  ...landmarks.map((l) => ({ name: l.name, tag: l.type, where: l.text, to: `/landmarks#${l.id}` })),
+  ...places.filter((p) => !p.group).map((p) => ({ name: p.name, tag: tagOf[p.cat], where: p.where, to: `/directory?q=${encodeURIComponent(p.name)}` })),
+].filter((item, i, all) => all.findIndex((other) => other.name === item.name) === i)
 
-export function search(query) {
+export function filterByQuery(list, query, details) {
   const words = normalize(query.trim()).split(/\s+/).filter(Boolean)
-  if (!words.length) return []
-  return index.filter((item) => words.every((w) => item.key.includes(w))).slice(0, 8)
+  if (!words.length) return list
+  const has = (text) => words.every((w) => normalize(text).includes(w))
+  return list.filter((item) => has(`${item.name} ${details(item)}`)).sort((a, b) => has(b.name) - has(a.name))
 }
+
+export const search = (query) => (query.trim() ? filterByQuery(index, query, (item) => `${item.tag} ${item.where}`).slice(0, 8) : [])
