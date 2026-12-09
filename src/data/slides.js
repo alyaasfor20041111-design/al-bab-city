@@ -11,7 +11,7 @@ export const slides = [
   { image: fatimaMosque, caption: 'جامع السيدة فاطمة الزهراء' },
   { image: publicGarden, caption: 'الحديقة العامة' },
   { image: mainStreet, caption: 'من شوارع المدينة' },
-  { image: columnsRoundabout, caption: 'دوّار بوسط المدينة' },
+  { image: columnsRoundabout, caption: 'دوّار بالمدينة' },
   { image: martyrsGarden, caption: 'حديقة الشهداء' },
-  { image: aerialCenter, caption: 'وسط المدينة من الأعلى' },
+  { image: aerialCenter, caption: 'المدينة من الأعلى' },
 ]
