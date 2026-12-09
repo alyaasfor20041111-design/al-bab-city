@@ -86,7 +86,7 @@
   }
 
   body {
-    @apply bg-bg font-sans text-lg leading-relaxed text-ink antialiased transition-colors;
+    @apply bg-bg font-sans text-lg leading-relaxed text-ink antialiased;
   }
 }
 
