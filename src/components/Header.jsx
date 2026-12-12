@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { IconMenu2, IconSearch, IconX } from '@tabler/icons-react'
 import ThemeToggle from './ThemeToggle'
 import Logo from './ui/Logo'
 import SearchPanel from './SearchPanel'
+import MobileMenu from './MobileMenu'
 import { iconButton } from './ui/iconButton'
 
 export const links = [
@@ -19,7 +20,11 @@ function Header() {
   const [menu, setMenu] = useState(false)
   const [searching, setSearching] = useState(false)
   const closeSearch = useCallback(() => setSearching(false), [])
-  const closeMenu = () => setMenu(false)
+  const menuButton = useRef(null)
+  const closeMenu = useCallback(() => {
+    setMenu(false)
+    menuButton.current.focus()
+  }, [])
 
   const toggle = (panel) => {
     setSearching(panel === 'search' && !searching)
@@ -35,8 +40,8 @@ function Header() {
         </div>
       </div>
 
-      <div className="wrap flex items-center justify-between gap-6 py-3.5">
-        <Link to="/" aria-label="الصفحة الرئيسية" onClick={closeMenu}>
+      <div className="wrap flex items-center justify-between gap-3 py-3.5 sm:gap-6">
+        <Link to="/" aria-label="الصفحة الرئيسية" className="min-w-0">
           <Logo row />
         </Link>
 
@@ -48,28 +53,20 @@ function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button type="button" onClick={() => toggle('search')} aria-label="بحث" aria-expanded={searching} className={iconButton(searching)}>
             {searching ? <IconX size={20} /> : <IconSearch size={20} />}
           </button>
           <ThemeToggle />
-          <button type="button" onClick={() => toggle('menu')} aria-label="القائمة" aria-expanded={menu} className={`${iconButton(menu)} lg:hidden`}>
-            {menu ? <IconX size={20} /> : <IconMenu2 size={20} />}
+          <button ref={menuButton} type="button" onClick={() => toggle('menu')} aria-label="القائمة" aria-expanded={menu} className={`${iconButton(menu)} lg:hidden`}>
+            <IconMenu2 size={20} />
           </button>
         </div>
       </div>
 
       {searching && <SearchPanel onClose={closeSearch} />}
 
-      {menu && (
-        <nav aria-label="القائمة الرئيسية" className="wrap flex flex-col border-t border-wheat-400/25 py-3 lg:hidden">
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.to === '/'} onClick={closeMenu} className={({ isActive }) => `flex h-12 items-center border-b border-wheat-400/15 px-2 transition last:border-0 ${isActive ? 'text-wheat-400' : 'hover:text-wheat-400'}`}>
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
+      {menu && <MobileMenu links={links} onClose={closeMenu} />}
     </header>
   )
 }

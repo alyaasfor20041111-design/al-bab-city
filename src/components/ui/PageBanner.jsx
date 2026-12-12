@@ -9,9 +9,9 @@ function PageBanner({ image, alt, eyebrow, title, text, crumbs }) {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-900 via-forest-900/70 to-forest-900/30" />
       <div aria-hidden="true" className="absolute inset-4 border border-wheat-400/55 md:inset-6" />
       <div className="wrap relative w-full pt-24 pb-16 text-center">
-        <nav aria-label="مسار الصفحة" className="flex flex-wrap justify-center gap-2 text-sm text-wheat-400">
+        <nav aria-label="مسار الصفحة" className="flex flex-wrap items-center justify-center gap-2 text-sm text-wheat-400">
           {crumbs.map((crumb, i) => (
-            <span key={crumb.label} className="flex gap-2">
+            <span key={crumb.label} className="flex items-center gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}
               {crumb.to ? <Link to={crumb.to} className="inline-block py-2 hover:text-wheat-100">{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
             </span>
