@@ -155,6 +155,80 @@
   animation: fill var(--slide-ms) linear both;
 }
 
+html.splash .rise,
+html.splash .word-in {
+  animation-play-state: paused;
+}
+
+.splash-frame {
+  animation: splash-frame 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-rosette {
+  animation:
+    splash-pop 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both,
+    spin-slow 40s linear infinite;
+}
+
+.splash-eagle {
+  animation: splash-eagle 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both;
+}
+
+.splash-place {
+  animation: rise 0.9s ease-out 1.5s both;
+}
+
+.splash-title {
+  animation: word-in 1s ease-out 1.7s both;
+}
+
+.splash-line {
+  animation: splash-line 1s cubic-bezier(0.16, 1, 0.3, 1) 2.1s both;
+}
+
+.splash-out {
+  animation: splash-out 0.7s ease forwards;
+}
+
+@keyframes splash-frame {
+  from {
+    opacity: 0;
+    scale: 1.05;
+  }
+}
+
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@keyframes splash-eagle {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    translate: 0 20px;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes splash-line {
+  from {
+    opacity: 0;
+    scale: 0 1;
+  }
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kenburns,
   .rise,

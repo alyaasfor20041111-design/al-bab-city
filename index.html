@@ -24,8 +24,12 @@
         const saved = localStorage.getItem('theme')
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.classList.toggle('dark', dark)
+        if (!sessionStorage.getItem('albab-splash') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('splash')
       } catch {}
     </script>
+    <style>
+      html.splash, html.splash body { overflow: hidden; background: #002623; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

@@ -2,6 +2,7 @@ import { Outlet, ScrollRestoration } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
+import Splash from './components/Splash'
 
 const focusMain = (e) => {
   e.preventDefault()
@@ -21,6 +22,7 @@ function App() {
       <Footer />
       <BackToTop />
       <ScrollRestoration />
+      <Splash />
     </>
   )
 }
