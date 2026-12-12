@@ -27,10 +27,10 @@ function NameOrigin() {
           ))}
         </ul>
       </div>
-      <div className="min-w-0 flex-[1_1_440px]" {...fade(300)}>
-        <Framed>
-          <figure className="border border-line bg-alt px-8 py-14 text-center md:px-12">
-            <blockquote className="text-3xl leading-[1.8] font-bold text-head">«الباب: بُليدة في طرف وادي بُطنان من أعمال حلب، وتُعرف بباب بُزاعة»</blockquote>
+      <div className="min-w-0 flex-[1_1_440px]">
+        <Framed {...fade(300)}>
+          <figure className="border border-line bg-alt px-5 py-12 text-center sm:px-8 sm:py-14 md:px-12">
+            <blockquote className="text-2xl leading-[1.8] font-bold text-head sm:text-3xl">«الباب: بُليدة في طرف وادي بُطنان من أعمال حلب، وتُعرف بباب بُزاعة»</blockquote>
             <Ornament className="mt-7" />
             <figcaption className="mt-5 text-mut">ياقوت الحموي · معجم البلدان</figcaption>
           </figure>

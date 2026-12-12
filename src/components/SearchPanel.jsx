@@ -33,7 +33,7 @@ function SearchPanel({ onClose }) {
           <label htmlFor="site-search" className="sr-only">
             ابحث بالموقع
           </label>
-          <input ref={input} id="site-search" type="text" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث عن معلم، سوق، مطعم أو مشفى…" autoComplete="off" className="h-14 flex-1 bg-transparent text-lg text-wheat-100 outline-none placeholder:text-wheat-100/60" />
+          <input ref={input} id="site-search" type="text" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث عن معلم، سوق، مطعم أو مشفى…" autoComplete="off" className="h-14 min-w-0 flex-1 bg-transparent text-lg text-wheat-100 outline-none placeholder:text-wheat-100/60" />
           <kbd className="hidden border border-wheat-400/50 px-2 text-xs text-wheat-400 sm:block">Esc</kbd>
         </form>
 

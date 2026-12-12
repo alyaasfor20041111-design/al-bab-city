@@ -31,7 +31,7 @@ function CityDirectory() {
             <label className="flex items-center gap-3 border-b border-line px-4">
               <IconSearch size={20} className="text-wheat-600" />
               <span className="sr-only">ابحث بالقائمة</span>
-              <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث باسم المكان أو المنطقة" className="h-14 flex-1 bg-transparent outline-none placeholder:text-mut" />
+              <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث باسم المكان أو المنطقة" className="h-14 min-w-0 flex-1 bg-transparent outline-none placeholder:text-mut" />
             </label>
             <ul className="max-h-[540px] flex-1 overflow-auto">
               {shown.map((p) => (

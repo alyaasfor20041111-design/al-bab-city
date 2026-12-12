@@ -84,12 +84,12 @@ function Directory() {
           ))}
         </div>
 
-        <div className="mt-12 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div className="mt-12 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
           <div className="border border-wheat-400 bg-card p-2">
             <label className="flex items-center gap-3 border border-line px-4">
               <IconSearch size={20} className="text-wheat-600 dark:text-wheat-400" />
               <span className="sr-only">ابحث بالدليل</span>
-              <input type="text" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث باسم المكان أو العنوان" className="h-14 flex-1 bg-transparent outline-none placeholder:text-mut" />
+              <input type="text" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث باسم المكان أو العنوان" className="h-14 min-w-0 flex-1 bg-transparent outline-none placeholder:text-mut" />
             </label>
             <p aria-live="polite" className="px-5 pt-4 pb-1 text-sm text-mut">
               {shown.length} من {placesOf(active).length}
