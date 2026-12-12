@@ -11,9 +11,9 @@ function Footer() {
       <div className="wrap flex flex-col items-center py-20 text-center">
         <Logo className="[&>span:first-child]:w-28 [&>span:last-child]:text-3xl" />
         <Ornament className="mt-8" />
-        <nav className="mt-8 flex flex-wrap justify-center gap-8">
+        <nav className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-1">
           {links.map((link) => (
-            <Link key={link.to} to={link.to} className="hover:text-wheat-400">
+            <Link key={link.to} to={link.to} className="py-2.5 hover:text-wheat-400">
               {link.label}
             </Link>
           ))}

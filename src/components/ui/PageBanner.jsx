@@ -13,7 +13,7 @@ function PageBanner({ image, alt, eyebrow, title, text, crumbs }) {
           {crumbs.map((crumb, i) => (
             <span key={crumb.label} className="flex gap-2">
               {i > 0 && <span aria-hidden="true">/</span>}
-              {crumb.to ? <Link to={crumb.to} className="hover:text-wheat-100">{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
+              {crumb.to ? <Link to={crumb.to} className="inline-block py-2 hover:text-wheat-100">{crumb.label}</Link> : <span aria-current="page">{crumb.label}</span>}
             </span>
           ))}
         </nav>
