@@ -16,7 +16,7 @@ function App() {
         تخطَّ إلى المحتوى
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
         <Outlet />
       </main>
       <Footer />
